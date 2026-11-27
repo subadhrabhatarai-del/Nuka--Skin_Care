@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6e8"/><stop offset="1" stop-color="#f598a3"/></linearGradient>
+<radialGradient id="rd" cx=".35" cy=".3"><stop offset="0" stop-color="#e8505e"/><stop offset="1" stop-color="#a4132a"/></radialGradient>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#e9c47a"/><stop offset=".5" stop-color="#f7e2a8"/><stop offset="1" stop-color="#c9a04b"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/><circle cx="520" cy="90" r="110" fill="#fff" opacity=".18"/><circle cx="70" cy="520" r="130" fill="#fff" opacity=".14"/>
+<ellipse cx="300" cy="545" rx="170" ry="18" fill="#000" opacity=".12"/><g transform="translate(30 62) scale(.9)"><ellipse cx="240" cy="95" rx="38" ry="105" fill="#c92a3c" transform="rotate(-12 240 95)"/><ellipse cx="240" cy="100" rx="18" ry="80" fill="#f4b8bf" transform="rotate(-12 240 100)"/>
+<ellipse cx="360" cy="95" rx="38" ry="105" fill="#c92a3c" transform="rotate(12 360 95)"/><ellipse cx="360" cy="100" rx="18" ry="80" fill="#f4b8bf" transform="rotate(12 360 100)"/>
+<ellipse cx="300" cy="400" rx="115" ry="120" fill="#c92a3c"/><ellipse cx="300" cy="420" rx="68" ry="78" fill="#f4b8bf"/><circle cx="410" cy="470" r="30" fill="#fff"/>
+<ellipse cx="205" cy="400" rx="34" ry="64" fill="#c92a3c" transform="rotate(22 205 400)"/><ellipse cx="395" cy="400" rx="34" ry="64" fill="#c92a3c" transform="rotate(-22 395 400)"/>
+<ellipse cx="225" cy="515" rx="52" ry="34" fill="#c92a3c"/><ellipse cx="375" cy="515" rx="52" ry="34" fill="#c92a3c"/>
+<circle cx="300" cy="245" r="108" fill="#d8344a"/><ellipse cx="300" cy="275" rx="46" ry="34" fill="#f4b8bf"/><path d="M286 258 h28 l-14 16z" fill="#5a0b17"/>
+<circle cx="262" cy="225" r="10" fill="#2b0a10"/><circle cx="338" cy="225" r="10" fill="#2b0a10"/><circle cx="265" cy="222" r="3" fill="#fff"/><circle cx="341" cy="222" r="3" fill="#fff"/>
+<circle cx="238" cy="262" r="14" fill="#ff8c9b" opacity=".7"/><circle cx="362" cy="262" r="14" fill="#ff8c9b" opacity=".7"/><g transform="translate(300 340) scale(0.9)"><path d="M0 0 C-60 -50 -90 -10 -60 25 C-40 40 -10 20 0 0Z" fill="url(#gd)"/><path d="M0 0 C60 -50 90 -10 60 25 C40 40 10 20 0 0Z" fill="url(#gd)"/><circle cx="0" cy="0" r="14" fill="#8e1022"/></g></g></svg>

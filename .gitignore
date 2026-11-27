@@ -1,0 +1,21 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet packages are restored from packages.config
+packages/
+*.nupkg
+
+# Local databases and logs
+App_Data/*.mdf
+App_Data/*.ldf
+*.log

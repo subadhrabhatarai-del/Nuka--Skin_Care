@@ -1,0 +1,65 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Nuka__Skincare.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuka | Radiant Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="<%= ResolveUrl("~/Content/style.css") %>?v=20261126" rel="stylesheet" />
+  <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+<form id="form1" runat="server">
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a href="Default.aspx" class="logo"><img src="Images/logo.png" alt="Nuka" /></a>
+      <button type="button" class="burger" id="burger" aria-label="Menu">â˜°</button>
+      <nav id="menu" class="menu">
+        <a href="Default.aspx">Home</a>
+        <a href="About.aspx">About</a>
+        <a href="Gallery.aspx">Gallery</a>
+        <a href="Contact.aspx">Contact</a>
+        <asp:PlaceHolder ID="phGuest" runat="server">
+          <a href="Login.aspx" class="btn btn-outline sm">Login</a>
+          <a href="Registration.aspx" class="btn btn-pink sm">Register</a>
+        </asp:PlaceHolder>
+        <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+          <span class="hello">Hi, <asp:Label ID="lblUser" runat="server" /> ðŸ’—</span>
+          <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-outline sm" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
+        </asp:PlaceHolder>
+      </nav>
+    </div>
+  <div class="searchrow"><div class="container sr-in">
+      <div class="search"><span class="s-ic">ðŸ”</span><input id="q" type="search" placeholder="Search products, gifts, doctorsâ€¦" autocomplete="off" /><button type="button" id="qBtn" class="btn btn-pink sm">Search</button><div class="sug" id="sug"></div></div>
+    </div></div>
+  </header>
+
+  <main>
+    <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div>
+        <a href="Default.aspx" class="logo light"><img src="Images/logo-card.png" alt="Nuka" /></a>
+        <p>Clean, science-backed skincare made for glowing, healthy skin every single day.</p>
+      </div>
+      <div><h4>Explore</h4><a href="Default.aspx">Home</a><a href="About.aspx">About</a><a href="Gallery.aspx">Gallery</a><a href="Contact.aspx">Contact</a></div>
+      <div><h4>Account</h4><a href="Login.aspx">Login</a><a href="Registration.aspx">Register</a></div>
+      <div><h4>Visit us</h4><p>Siliguri, West Bengal, India<br />hello@nuka.com<br />+91 98765 43210</p></div>
+    </div>
+    <div class="copy">Â© <%= DateTime.Now.Year %> Nuka Skincare. All rights reserved.</div>
+  </footer>
+  <button type="button" id="giftBtn" class="gift-fab" aria-label="Gifts">ðŸŽ</button>
+<div id="giftPanel" class="gift-panel" role="dialog" aria-label="Gifts"><div class="gp-head"><b>ðŸŽ Gifts for her</b><button type="button" id="gpClose" aria-label="Close">âœ•</button></div><div class="gp-list"><div class="gp-item"><img src="Images/gift1.svg" alt="Red Teddy Bear" /><div class="gp-t"><b>Red Teddy Bear</b><small>Soft plush with golden bow</small><span>â‚¹499</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift2.svg" alt="Nuka Luxury Gift Box" /><div class="gp-t"><b>Nuka Luxury Gift Box</b><small>Red box with golden ribbon</small><span>â‚¹1499</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift3.svg" alt="Heart Love Cushion" /><div class="gp-t"><b>Heart Love Cushion</b><small>Velvet heart pillow</small><span>â‚¹399</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift4.svg" alt="Red Rose Bouquet" /><div class="gp-t"><b>Red Rose Bouquet</b><small>Roses wrapped with love</small><span>â‚¹699</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift5.svg" alt="Plush Bunny Toy" /><div class="gp-t"><b>Plush Bunny Toy</b><small>Cute red bunny toy</small><span>â‚¹449</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift6.svg" alt="Glow Gift Hamper" /><div class="gp-t"><b>Glow Gift Hamper</b><small>Serum, cream, perfume & more</small><span>â‚¹2299</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div></div></div>
+  <div id="toast" class="toast"></div>
+  <button type="button" id="toTop" class="to-top" aria-label="Back to top">â†‘</button>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="<%= ResolveUrl("~/Scripts/site.js") %>?v=20261126"></script>
+</body>
+</html>
+

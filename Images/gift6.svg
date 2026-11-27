@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9e1"/><stop offset="1" stop-color="#ee8f88"/></linearGradient>
+<radialGradient id="rd" cx=".35" cy=".3"><stop offset="0" stop-color="#e8505e"/><stop offset="1" stop-color="#a4132a"/></radialGradient>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#e9c47a"/><stop offset=".5" stop-color="#f7e2a8"/><stop offset="1" stop-color="#c9a04b"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/><circle cx="520" cy="90" r="110" fill="#fff" opacity=".18"/><circle cx="70" cy="520" r="130" fill="#fff" opacity=".14"/>
+<ellipse cx="300" cy="520" rx="190" ry="20" fill="#000" opacity=".12"/><path d="M180 270 C180 100 420 100 420 270" fill="none" stroke="#a8742f" stroke-width="16" stroke-linecap="round"/>
+<rect x="215" y="150" width="120" height="260" rx="22" fill="url(#rd)"/><rect x="245" y="120" width="60" height="45" rx="8" fill="url(#gd)"/>
+<rect x="340" y="230" width="110" height="180" rx="10" fill="#8e1022"/><rect x="340" y="230" width="110" height="26" fill="#6e0a18"/><text x="395" y="340" text-anchor="middle" font-family="Georgia" font-size="26" font-weight="700" fill="#f7e2a8">nuka</text>
+<ellipse cx="170" cy="215" rx="50" ry="30" fill="#e8505e" transform="rotate(-20 170 215)"/><path transform="translate(185 255) scale(0.5)" d="M0 40 C-90 -20 -60 -80 0 -40 C60 -80 90 -20 0 40Z" fill="#fff"/>
+<path d="M120 300 L480 300 L450 500 L150 500Z" fill="#c68a3e"/><path d="M120 300 L480 300 L475 330 L125 330Z" fill="#a8742f"/>
+<g stroke="#8a5a1f" stroke-width="5" opacity=".6"><path d="M150 360 H455M145 400 H452M150 440 H448M150 475 H452"/><path d="M200 330 V495M260 330 V497M320 330 V498M380 330 V497M430 330 V496"/></g>
+<g transform="translate(300 330) scale(1)"><path d="M0 0 C-60 -50 -90 -10 -60 25 C-40 40 -10 20 0 0Z" fill="url(#rd)"/><path d="M0 0 C60 -50 90 -10 60 25 C40 40 10 20 0 0Z" fill="url(#rd)"/><circle cx="0" cy="0" r="14" fill="#8e1022"/></g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9cf"/><stop offset="1" stop-color="#f7cf9b"/></linearGradient>
+<linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#e9b6a8"/><stop offset=".5" stop-color="#f6d3c8"/><stop offset="1" stop-color="#d89a8a"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/><ellipse cx="300" cy="380" rx="110" ry="12" fill="#000" opacity=".12"/><rect x="195" y="260" width="210" height="120" rx="26" fill="#fff"/>
+<rect x="195" y="260" width="70" height="120" rx="26" fill="#fff" opacity=".22"/>
+<rect x="188" y="210" width="224" height="58" rx="16" fill="url(#rg)"/>
+<text x="300" y="332" text-anchor="middle" font-family="Georgia" font-size="34" font-weight="700" fill="#2b2b2b">nuka</text><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(0 120 120)"/><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(60 120 120)"/><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(120 120 120)"/><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(180 120 120)"/><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(240 120 120)"/><ellipse cx="120" cy="80" rx="24.0" ry="40" fill="#fbd5d8" opacity=".85" transform="rotate(300 120 120)"/><circle cx="120" cy="120" r="14.0" fill="#f4c96b"/></svg>
