@@ -5,71 +5,60 @@
   <section class="page-hero about-hero">
     <div class="container about-hero-inner">
       <div class="about-hero-copy">
-        <span class="eyebrow" data-hero>Our story</span>
+        <span class="eyebrow" data-hero>A quieter kind of beauty</span>
         <h1><span class="line"><span data-hero-line>About Nuka</span></span></h1>
-        <p data-hero>Skincare that feels like self-love.</p>
-        <span class="about-concept-note">A skincare and beauty shop concept</span>
+        <p data-hero>A skincare and beauty shop concept, shaped around simple routines and a thoughtful point of view.</p>
+        <a class="btn btn-pink about-hero-cta" href="Default.aspx#products">Explore the collection <span aria-hidden="true">&rarr;</span></a>
+        <span class="about-concept-note">A student project · Concept content</span>
       </div>
       <figure class="about-hero-image" data-clip>
-        <img src="Images/n3.jpg" alt="Nuka Essence Gel Mask from the concept collection" />
-        <figcaption>Skincare and beauty, thoughtfully presented.</figcaption>
+        <img src="Images/n1.jpg" alt="Nuka Red Ritual Set from the illustrative concept collection" />
+        <figcaption>A collection presented with room to breathe.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="section about-intro" aria-labelledby="about-intro-title">
     <div class="container about-intro-grid">
-      <span class="eyebrow">Who we are</span>
-      <div>
-        <h2 id="about-intro-title" data-lines>A skincare brand concept</h2>
-        <p>Nuka is a student project exploring how a skincare and beauty shop can present a collection, brand story and simple daily routines.</p>
-        <p>Product details, ingredient descriptions and brand statements on this site are illustrative sample content, not verified product or medical claims.</p>
-        <ul class="ticks about-ticks">
-          <li>Product details are example content</li>
-          <li>Brand claims need supporting evidence</li>
-          <li>Consult qualified professionals for personal advice</li>
-        </ul>
-        <a class="btn btn-pink" href="Default.aspx#products">Explore the collection <span aria-hidden="true">&rarr;</span></a>
+      <div class="about-intro-aside"><span class="eyebrow">The idea</span><span class="about-index" aria-hidden="true">01 / 03</span></div>
+      <div class="about-intro-copy">
+        <h2 id="about-intro-title" data-lines>Beauty, thoughtfully presented.</h2>
+        <p>Nuka is a student project exploring how a skincare and beauty shop can bring a product collection, daily rituals and helpful information together in one calm, considered place.</p>
+        <p>The site’s sage and ivory palette, generous imagery and clear product pages are part of that concept. Product details and brand statements are illustrative sample content, not verified product or medical claims.</p>
+        <a class="about-text-link" href="Default.aspx#products">See the concept collection <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
 
-  <section class="section alt about-values" aria-labelledby="about-values-title">
-    <div class="container">
-      <div class="sec-head"><span class="eyebrow">A considered approach</span><h2 id="about-values-title" data-lines>Our values</h2><p>Example values shown for the brand concept.</p></div>
-      <div class="val-grid about-value-grid" data-stagger>
-        <article class="val"><svg class="ico" aria-hidden="true"><use href="#i-rose"/></svg><h3>Natural</h3><p>An example ingredient sourcing principle.</p></article>
-        <article class="val"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg><h3>Science</h3><p>Product science statements would need supporting evidence.</p></article>
-        <article class="val"><svg class="ico" aria-hidden="true"><use href="#i-recycle"/></svg><h3>Sustainable</h3><p>An example packaging goal for the concept.</p></article>
-        <article class="val"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><h3>Inclusive</h3><p>An example inclusivity goal for the concept.</p></article>
+  <section class="section alt about-philosophy" aria-labelledby="about-philosophy-title">
+    <div class="container about-philosophy-layout">
+      <div class="about-philosophy-heading">
+        <span class="eyebrow">Our point of view</span>
+        <h2 id="about-philosophy-title" data-lines>Simple routines.<br />Considered choices.</h2>
+        <p>A design direction for the Nuka concept: make space for the products, keep information easy to follow and let the daily ritual feel personal.</p>
       </div>
-      <p class="about-disclaimer">These are illustrative concept values and are not claims about verified sourcing, packaging or product performance.</p>
-    </div>
-  </section>
-
-  <section class="section about-journey" aria-labelledby="about-journey-title">
-    <div class="container">
-      <div class="sec-head"><span class="eyebrow">Project concept</span><h2 id="about-journey-title" data-lines>Illustrative brand journey</h2><p>These dates are sample content created for the project.</p></div>
-      <div class="timeline about-timeline" id="timeline">
-        <span class="t-line" aria-hidden="true"></span>
-        <div><b>2021</b><p>Sample milestone: Nuka is introduced as a skincare brand concept.</p></div>
-        <div><b>2023</b><p>Sample milestone: consultation feature added to the site concept.</p></div>
-        <div><b>2025</b><p>Sample milestone: the concept collection expands.</p></div>
-        <div><b>2026</b><p>Sample milestone: new products are added to the concept collection.</p></div>
+      <div class="about-principles" data-stagger>
+        <article class="about-principle"><span>01</span><div><h3>Clarity</h3><p>Present the collection and its example details in a way that is easy to browse.</p></div></article>
+        <article class="about-principle"><span>02</span><div><h3>Calm</h3><p>Use a restrained palette, generous space and an editorial rhythm across the experience.</p></div></article>
+        <article class="about-principle"><span>03</span><div><h3>Care</h3><p>Keep the experience welcoming while being clear that this project is a concept.</p></div></article>
       </div>
     </div>
   </section>
 
-  <section class="section alt about-advisers" aria-labelledby="about-advisers-title">
+  <section class="section about-collection" aria-labelledby="about-collection-title">
     <div class="container">
-      <div class="sec-head"><span class="eyebrow">Consultation feature preview</span><h2 id="about-advisers-title" data-lines>Sample adviser profiles</h2><p>The names and credentials below are illustrative. This student project does not provide medical advice or real consultations.</p></div>
-      <div class="team about-team" data-stagger>
-        <article class="member"><img src="Images/doc1.jpg" alt="Illustrative sample adviser profile: Dr. Ananya Sharma" loading="lazy" /><b>Dr. Ananya Sharma</b><small>Sample profile - demo only</small></article>
-        <article class="member"><img src="Images/doc2.jpg" alt="Illustrative sample adviser profile: Dr. Riya Mehta" loading="lazy" /><b>Dr. Riya Mehta</b><small>Sample profile - demo only</small></article>
-        <article class="member"><img src="Images/doc3.jpg" alt="Illustrative sample adviser profile: Dr. Priya Lama" loading="lazy" /><b>Dr. Priya Lama</b><small>Sample profile - demo only</small></article>
+      <div class="about-collection-head"><div><span class="eyebrow">A few from the concept collection</span><h2 id="about-collection-title" data-lines>Made to be explored.</h2></div><a class="about-text-link" href="Default.aspx#products">View all products <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="about-product-stories" data-stagger>
+        <figure class="about-product-story about-product-story-tall"><img src="Images/n3.jpg" alt="Nuka Essence Gel Mask, shown as illustrative concept product imagery" loading="lazy" /><figcaption><span>01 · Skincare</span><strong>Essence Gel Mask</strong></figcaption></figure>
+        <figure class="about-product-story about-product-story-offset"><img src="Images/n5.jpg" alt="Nuka Glow Boost Serum, shown as illustrative concept product imagery" loading="lazy" /><figcaption><span>02 · Skincare</span><strong>Glow Boost Serum</strong></figcaption></figure>
+        <figure class="about-product-story"><img src="Images/n2.jpg" alt="Nuka Noble Essence Perfume, shown as illustrative concept product imagery" loading="lazy" /><figcaption><span>03 · Fragrance</span><strong>Noble Essence Perfume</strong></figcaption></figure>
       </div>
-      <div class="btn-row about-closing-cta"><a href="Default.aspx#consult" class="btn btn-outline">View consultation demo</a><a href="Default.aspx#products" class="about-text-link">Continue to the collection <span aria-hidden="true">&rarr;</span></a></div>
+      <p class="about-disclaimer">Product imagery and descriptions on this site are illustrative sample content for a student project.</p>
     </div>
+  </section>
+
+  <section class="about-closing" aria-labelledby="about-closing-title">
+    <div class="container about-closing-inner"><span class="eyebrow">Continue exploring</span><h2 id="about-closing-title">Find your way into the Nuka concept.</h2><a class="btn btn-outline" href="Default.aspx#products">Discover the collection <span aria-hidden="true">&rarr;</span></a></div>
   </section>
 </div>
 </asp:Content>

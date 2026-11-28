@@ -8,6 +8,7 @@
       <h1><span class="line"><span data-hero-line>Contact us</span></span></h1>
       <p data-hero>Questions about the Nuka concept? Send a message using the form below.</p>
       <span class="contact-demo-note">Demo contact details and form for project evaluation.</span>
+      <div class="contact-hero-action"><a class="about-text-link" href="#contact-form">Go to the message form <span aria-hidden="true">&darr;</span></a></div>
     </div>
   </section>
   <section class="section contact-section" aria-label="Contact Nuka">
@@ -24,9 +25,10 @@
           <div class="hours">Need skin advice instead? <a href="Default.aspx#consult">Book a free doctor consultation</a>.</div>
         </div>
       </aside>
-      <div class="form-card contact-form-card">
+      <div class="form-card contact-form-card" id="contact-form">
         <span class="eyebrow">Send us a note</span>
         <h2>Send a message</h2>
+        <p class="contact-form-intro">Use this form to send a message about the Nuka concept project.</p>
         <asp:Label ID="lblMsg" runat="server" role="status" aria-live="polite" />
         <asp:ValidationSummary ID="vs" runat="server" CssClass="msg-err" ValidationGroup="c" HeaderText="Please fix:" role="alert" />
         <div class="field"><label for="<%= txtName.ClientID %>">Full name</label><asp:TextBox ID="txtName" runat="server" MaxLength="100" autocomplete="name" />

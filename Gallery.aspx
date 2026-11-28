@@ -3,11 +3,14 @@
 <asp:Content ID="c2" ContentPlaceHolderID="MainContent" runat="server">
 <div class="gallery-page">
   <section class="page-hero gallery-hero">
-    <div class="container">
-      <span class="eyebrow" data-hero>Inspiration</span>
-      <h1><span class="line"><span data-hero-line>Nuka Gallery</span></span></h1>
-      <p data-hero>Products, textures and glow moments.</p>
-      <span class="gallery-hero-note">A closer look at the concept collection</span>
+    <div class="container gallery-hero-layout">
+      <div class="gallery-hero-copy">
+        <span class="eyebrow" data-hero>Inspiration</span>
+        <h1><span class="line"><span data-hero-line>Nuka Gallery</span></span></h1>
+        <p data-hero>A closer look at the products and imagery in the Nuka concept collection.</p>
+        <span class="gallery-hero-note">Illustrative project imagery</span>
+      </div>
+      <figure class="gallery-hero-image" data-clip><img src="Images/n7.jpg" alt="Nuka Velvet Red Lipstick from the illustrative concept collection" /><figcaption>Colour, form and detail.</figcaption></figure>
     </div>
   </section>
   <section class="section gallery-section" aria-label="Nuka image gallery">
@@ -19,6 +22,7 @@
         <button type="button" class="chip" data-f="textures" aria-pressed="false">Textures</button>
         <button type="button" class="chip" data-f="lifestyle" aria-pressed="false">Lifestyle</button>
       </div>
+      <p class="sr-only" id="galleryStatus" role="status" aria-live="polite"></p>
       <div class="gallery gallery-grid" id="gallery">
         <figure class="g-item" role="button" aria-haspopup="dialog" aria-label="View Nuka Red Ritual Set image" tabindex="0" data-c="products lifestyle"><img src="Images/n1.jpg" alt="Nuka Red Ritual Set" loading="lazy" /><figcaption>Red Ritual Set</figcaption></figure>
         <figure class="g-item" role="button" aria-haspopup="dialog" aria-label="View Nuka Noble Essence Perfume image" tabindex="0" data-c="products"><img src="Images/n2.jpg" alt="Nuka Noble Essence Perfume" loading="lazy" /><figcaption>Noble Essence Perfume</figcaption></figure>
@@ -31,7 +35,7 @@
       </div>
     </div>
   </section>
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" tabindex="-1">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" aria-hidden="true" tabindex="-1">
     <button type="button" id="lbClose" aria-label="Close image preview">&times;</button>
     <img id="lbImg" alt="" />
   </div>

@@ -69,7 +69,9 @@ namespace Nuka__Skincare
             pnlCart.Visible = items.Count > 0;
             rptCart.DataSource = items;
             rptCart.DataBind();
-            lblTotal.Text = items.Sum(item => item.Price * item.Quantity).ToString("0.00");
+            string cartTotal = items.Sum(item => item.Price * item.Quantity).ToString("0.00");
+            lblSubtotal.Text = cartTotal;
+            lblTotal.Text = cartTotal;
         }
     }
 }

@@ -117,12 +117,19 @@
   }
 
   // gallery filter + lightbox
-  var chips = $$('.chip'), items = $$('.g-item'), lb = $('#lightbox');
+  var gallery = $('#gallery');
+  var chips = gallery ? $$('.gallery-filters .chip') : [];
+  var items = gallery ? $$('.g-item', gallery) : [];
+  var galleryStatus = $('#galleryStatus'), lb = $('#lightbox');
   var lbClose = $('#lbClose'), galleryReturnFocus = null;
   function applyFilter(f) {
+    var visibleCount = 0;
     items.forEach(function (g) {
-      g.classList.toggle('hide', f !== 'all' && g.getAttribute('data-c').indexOf(f) < 0);
+      var visible = f === 'all' || (' ' + g.getAttribute('data-c') + ' ').indexOf(' ' + f + ' ') > -1;
+      g.classList.toggle('hide', !visible);
+      if (visible) visibleCount++;
     });
+    if (galleryStatus) galleryStatus.textContent = visibleCount + (visibleCount === 1 ? ' image shown.' : ' images shown.');
     chips.forEach(function (chip) {
       var selected = chip.getAttribute('data-f') === f;
       chip.classList.toggle('active', selected);
@@ -137,22 +144,22 @@
   function openLb(g) {
     var img = $('img', g), lbImg = $('#lbImg'); if (!lb || !img || !lbImg) return;
     galleryReturnFocus = g;
-    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
     if (lbClose) lbClose.focus(); else lb.focus();
   }
   function closeLb() {
     if (!lb || !lb.classList.contains('open')) return;
-    lb.classList.remove('open');
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
     if (galleryReturnFocus && document.documentElement.contains(galleryReturnFocus)) galleryReturnFocus.focus();
     galleryReturnFocus = null;
   }
 
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      chips.forEach(function (x) { x.classList.remove('active'); });
-      c.classList.add('active'); applyFilter(c.getAttribute('data-f'));
+      applyFilter(c.getAttribute('data-f'));
     });
   });
+  if (gallery) applyFilter('all');
   if (lb) {
     items.forEach(function (g) {
       g.addEventListener('click', function () { openLb(g); });
