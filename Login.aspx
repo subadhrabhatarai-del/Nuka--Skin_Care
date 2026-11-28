@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Nuka | Login" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="Nuka__Skincare.Login" %>
+<%@ Page Title="Nuka | Login" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="Nuka__Skincare.Login" %>
 <asp:Content ID="c1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="c2" ContentPlaceHolderID="MainContent" runat="server">
 <section class="auth">
@@ -17,4 +17,3 @@
   </div>
 </section>
 </asp:Content>
-

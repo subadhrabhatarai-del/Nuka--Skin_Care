@@ -69,23 +69,24 @@ namespace Nuka__Skincare
 
         public static DataTable GetProducts()
         {
-            try { return Query("SELECT Name, Category, Description, Price, Image FROM Products ORDER BY ProductId"); }
+            try { return Query("SELECT ProductId, Name, Category, Description, Price, Image FROM Products ORDER BY ProductId"); }
             catch (SqlException)
             {
                 var products = new DataTable();
+                products.Columns.Add("ProductId", typeof(int));
                 products.Columns.Add("Name");
                 products.Columns.Add("Category");
                 products.Columns.Add("Description");
                 products.Columns.Add("Price", typeof(decimal));
                 products.Columns.Add("Image");
-                products.Rows.Add("Nuka Red Ritual Set", "Skincare Set", "Cleanser, serum, mist and cream in one signature red collection.", 2499m, "n1.jpg");
-                products.Rows.Add("Nuka Noble Essence Perfume", "Perfume", "A rich, warm fragrance with notes of rose, amber and wood.", 1799m, "n2.jpg");
-                products.Rows.Add("Nuka Essence Gel Mask", "Face Mask", "Moisturizing gel cream mask for soft, plump, glowing skin.", 799m, "n3.jpg");
-                products.Rows.Add("Nuka Botanical Leaf Extract", "Wellness", "Mullein leaf drops with astragalus and thyme, 30 ml.", 1199m, "n4.jpg");
-                products.Rows.Add("Nuka Glow Boost Serum", "Serum", "10% Vitamin C with hyaluronic acid to brighten, firm and revive.", 999m, "n5.jpg");
-                products.Rows.Add("Nuka Noir Rouge Perfume", "Perfume", "Bold crystal-cut bottle with deep red florals and musk.", 1999m, "n6.jpg");
-                products.Rows.Add("Nuka Velvet Red Lipstick", "Lipstick", "Rich matte-satin colour in an iconic classic red shade.", 599m, "n7.jpg");
-                products.Rows.Add("Nuka AHA 30% + BHA 2% Peel", "Treatment", "10-minute exfoliating facial peel for smoother, clearer skin.", 899m, "n8.jpg");
+                products.Rows.Add(1, "Nuka Red Ritual Set", "Skincare Set", "Cleanser, serum, mist and cream in one signature red collection.", 2499m, "n1.jpg");
+                products.Rows.Add(2, "Nuka Noble Essence Perfume", "Perfume", "A rich, warm fragrance with notes of rose, amber and wood.", 1799m, "n2.jpg");
+                products.Rows.Add(3, "Nuka Essence Gel Mask", "Face Mask", "Moisturizing gel cream mask for soft, plump, glowing skin.", 799m, "n3.jpg");
+                products.Rows.Add(4, "Nuka Botanical Leaf Extract", "Wellness", "Mullein leaf drops with astragalus and thyme, 30 ml.", 1199m, "n4.jpg");
+                products.Rows.Add(5, "Nuka Glow Boost Serum", "Serum", "10% Vitamin C with hyaluronic acid to brighten, firm and revive.", 999m, "n5.jpg");
+                products.Rows.Add(6, "Nuka Noir Rouge Perfume", "Perfume", "Bold crystal-cut bottle with deep red florals and musk.", 1999m, "n6.jpg");
+                products.Rows.Add(7, "Nuka Velvet Red Lipstick", "Lipstick", "Rich matte-satin colour in an iconic classic red shade.", 599m, "n7.jpg");
+                products.Rows.Add(8, "Nuka AHA 30% + BHA 2% Peel", "Treatment", "10-minute exfoliating facial peel for smoother, clearer skin.", 899m, "n8.jpg");
                 return products;
             }
         }

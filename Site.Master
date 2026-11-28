@@ -1,65 +1,107 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Nuka__Skincare.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Nuka__Skincare.SiteMaster" %>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nuka - clean, dermatologist-tested skincare and beauty for glowing skin every day." />
+  <meta name="theme-color" content="#34453a" />
   <title>Nuka | Radiant Skincare</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link href="<%= ResolveUrl("~/Content/style.css") %>?v=20261126" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="<%= ResolveUrl("~/Content/style.css") %>?v=botanical-1" rel="stylesheet" />
   <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
+<!-- Inline icon set (stroke icons, no external requests) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5c-1.5-4-6-4-5.2-1.2.5 1.6 3.2 1.2 5.2 1.2zm0 0c1.5-4 6-4 5.2-1.2-.5 1.6-3.2 1.2-5.2 1.2z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14 0 10-5 15-13 15"/><path d="M5 19c2-4 5-7 9-9"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6M8 15h8"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 4l-3 5h4M4 9l3.5 6.5M9.5 20h6l3-5M18.5 15l-2 3.5M20 9l-3-5h-5M17 4l-3.5.2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.300 6-10.500 6-10.500z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.500H10l-4.500 3.500V16H4z"/><path d="M8.500 10h7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-5.600-6.500-11a6.500 6.500 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.500h3l1.500 4-2 1.300a11 11 0 0 0 5.700 5.700l1.300-2 4 1.500v3a2 2 0 0 1-2 2C10.500 19 5 13.500 4 5.500a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.500c0 4.500-3 8-7 9.500-4-1.500-7-5-7-9.500V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9z"/></symbol>
+    <symbol id="i-rose" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.500"/><path d="M9 7.500c2 .5 4 2 5 4M12 13.500V21M12 17c-2.500 0-4-1.500-4.500-3M12 18.500c2.500 0 4-1.500 4.500-3"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.800" cy="7.200" r=".6"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.500h2.500V5H14a3.500 3.500 0 0 0-3.500 3.500V11H8v3.500h2.500V21H14v-6.500h2.500L17 11h-3V8.500z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.500"/><path d="M10.500 9.500v5l4.200-2.500z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c.8-3.800 3.700-5.700 7.500-5.700s6.700 1.900 7.500 5.700"/></symbol>
+  </defs>
+</svg>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <form id="form1" runat="server">
 
-  <header class="nav">
+  <div class="topbar">Nuka skincare concept store &nbsp;|&nbsp; Sample products and prices for evaluation</div>
+
+  <header class="nav" id="nav">
     <div class="container nav-in">
-      <a href="Default.aspx" class="logo"><img src="Images/logo.png" alt="Nuka" /></a>
-      <button type="button" class="burger" id="burger" aria-label="Menu">â˜°</button>
-      <nav id="menu" class="menu">
+      <a href="Default.aspx" class="logo" aria-label="Nuka home"><img src="Images/logo.png" alt="Nuka" /></a>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <nav id="menu" class="menu" aria-label="Main">
         <a href="Default.aspx">Home</a>
         <a href="About.aspx">About</a>
         <a href="Gallery.aspx">Gallery</a>
         <a href="Contact.aspx">Contact</a>
+        <a href="Cart.aspx" class="cart-nav">Bag (<asp:Label ID="lblCartCount" runat="server" />)</a>
         <asp:PlaceHolder ID="phGuest" runat="server">
           <a href="Login.aspx" class="btn btn-outline sm">Login</a>
           <a href="Registration.aspx" class="btn btn-pink sm">Register</a>
         </asp:PlaceHolder>
         <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
-          <span class="hello">Hi, <asp:Label ID="lblUser" runat="server" /> ðŸ’—</span>
+          <span class="hello"><svg class="ico"><use href="#i-heart"/></svg>Hi, <asp:Label ID="lblUser" runat="server" /></span>
           <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-outline sm" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
         </asp:PlaceHolder>
       </nav>
     </div>
-  <div class="searchrow"><div class="container sr-in">
-      <div class="search"><span class="s-ic">ðŸ”</span><input id="q" type="search" placeholder="Search products, gifts, doctorsâ€¦" autocomplete="off" /><button type="button" id="qBtn" class="btn btn-pink sm">Search</button><div class="sug" id="sug"></div></div>
+    <div class="searchrow"><div class="container sr-in">
+      <div class="search" role="search">
+        <span class="s-ic"><svg class="ico"><use href="#i-search"/></svg></span>
+        <label for="q" class="sr-only">Search products</label>
+        <input id="q" type="search" placeholder="Search serums, perfumes, lipstick, gifts..." autocomplete="off" />
+        <button type="button" id="qBtn" class="btn btn-pink sm">Search</button>
+        <div class="sug" id="sug"></div>
+      </div>
     </div></div>
   </header>
 
-  <main>
+  <main id="main">
     <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
   </main>
 
   <footer class="footer">
     <div class="container foot-grid">
       <div>
-        <a href="Default.aspx" class="logo light"><img src="Images/logo-card.png" alt="Nuka" /></a>
-        <p>Clean, science-backed skincare made for glowing, healthy skin every single day.</p>
+        <a href="Default.aspx" class="logo light" aria-label="Nuka home"><img src="Images/logo.png" alt="Nuka" /></a>
+        <p>Skincare and beauty brand concept created as an ASP.NET Web Forms evaluation project.</p>
+        <div class="social">
+          <span class="social-note">Social links coming soon</span>
+        </div>
       </div>
       <div><h4>Explore</h4><a href="Default.aspx">Home</a><a href="About.aspx">About</a><a href="Gallery.aspx">Gallery</a><a href="Contact.aspx">Contact</a></div>
-      <div><h4>Account</h4><a href="Login.aspx">Login</a><a href="Registration.aspx">Register</a></div>
-      <div><h4>Visit us</h4><p>Siliguri, West Bengal, India<br />hello@nuka.com<br />+91 98765 43210</p></div>
+      <div><h4>Account</h4><a href="Login.aspx">Login</a><a href="Registration.aspx">Register</a><a href="Default.aspx#consult">Free skin consultation</a></div>
+      <div><h4>Visit us</h4><p class="info">Siliguri, West Bengal, India<br />hello@nuka.com<br />+91 98765 43210<br />Mon - Sat, 9:00 AM - 7:00 PM</p></div>
     </div>
-    <div class="copy">Â© <%= DateTime.Now.Year %> Nuka Skincare. All rights reserved.</div>
+    <div class="copy">&copy; <%= DateTime.Now.Year %> Nuka Skincare. All rights reserved. Concept content: prices and claims are illustrative.</div>
   </footer>
-  <button type="button" id="giftBtn" class="gift-fab" aria-label="Gifts">ðŸŽ</button>
-<div id="giftPanel" class="gift-panel" role="dialog" aria-label="Gifts"><div class="gp-head"><b>ðŸŽ Gifts for her</b><button type="button" id="gpClose" aria-label="Close">âœ•</button></div><div class="gp-list"><div class="gp-item"><img src="Images/gift1.svg" alt="Red Teddy Bear" /><div class="gp-t"><b>Red Teddy Bear</b><small>Soft plush with golden bow</small><span>â‚¹499</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift2.svg" alt="Nuka Luxury Gift Box" /><div class="gp-t"><b>Nuka Luxury Gift Box</b><small>Red box with golden ribbon</small><span>â‚¹1499</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift3.svg" alt="Heart Love Cushion" /><div class="gp-t"><b>Heart Love Cushion</b><small>Velvet heart pillow</small><span>â‚¹399</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift4.svg" alt="Red Rose Bouquet" /><div class="gp-t"><b>Red Rose Bouquet</b><small>Roses wrapped with love</small><span>â‚¹699</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift5.svg" alt="Plush Bunny Toy" /><div class="gp-t"><b>Plush Bunny Toy</b><small>Cute red bunny toy</small><span>â‚¹449</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div><div class="gp-item"><img src="Images/gift6.svg" alt="Glow Gift Hamper" /><div class="gp-t"><b>Glow Gift Hamper</b><small>Serum, cream, perfume & more</small><span>â‚¹2299</span></div><a href="Login.aspx" class="btn btn-pink sm gp-add">Add</a></div></div></div>
-  <div id="toast" class="toast"></div>
-  <button type="button" id="toTop" class="to-top" aria-label="Back to top">â†‘</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button type="button" id="toTop" class="to-top" aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></button>
 </form>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-<script src="<%= ResolveUrl("~/Scripts/site.js") %>?v=20261126"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="<%= ResolveUrl("~/Scripts/site.js") %>?v=20261127"></script>
 </body>
 </html>
-

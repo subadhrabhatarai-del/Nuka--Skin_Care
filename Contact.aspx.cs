@@ -15,7 +15,7 @@ namespace Nuka__Skincare { public partial class Contact : System.Web.UI.Page
                 new SqlParameter("@e", txtEmail.Text.Trim()),
                 new SqlParameter("@s", txtSubject.Text.Trim()),
                 new SqlParameter("@m", txtMessage.Text.Trim()));
-            lblMsg.CssClass = "msg-ok"; lblMsg.Text = "Thank you! Your message has been sent. ðŸ’—";
+            lblMsg.CssClass = "msg-ok"; lblMsg.Text = "Thank you! Your message has been sent.";
             txtName.Text = txtEmail.Text = txtSubject.Text = txtMessage.Text = "";
         }
         catch (Exception)

@@ -1,15 +1,20 @@
-﻿<%@ Page Title="Nuka | Contact" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeBehind="Contact.aspx.cs" Inherits="Nuka__Skincare.Contact" %>
+<%@ Page Title="Nuka | Contact" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeBehind="Contact.aspx.cs" Inherits="Nuka__Skincare.Contact" %>
 <asp:Content ID="c1" ContentPlaceHolderID="head" runat="server"></asp:Content>
 <asp:Content ID="c2" ContentPlaceHolderID="MainContent" runat="server">
-<section class="page-hero"><div class="container"><span class="eyebrow">We'd love to hear</span><h1>Contact <em>Us</em></h1><p>Questions about your skin or an order? Write to us.</p></div></section>
+<section class="page-hero"><div class="container">
+  <span class="eyebrow" data-hero>We'd love to hear from you</span>
+  <h1><span class="line"><span data-hero-line>Contact us</span></span></h1>
+  <p data-hero>Demo contact details and form for project evaluation.</p>
+</div></section>
 <section class="section">
   <div class="container contact-grid">
     <div class="info-card">
       <h3>Get in touch</h3>
-      <p>ðŸ“ Siliguri, West Bengal, India</p>
-      <p>âœ‰ï¸ hello@nuka.com</p>
-      <p>ðŸ“ž +91 98765 43210</p>
-      <p>ðŸ•˜ Mon - Sat, 9:00 AM - 7:00 PM</p>
+      <div class="info-row"><svg class="ico"><use href="#i-pin"/></svg><div><b>Visit</b><span>Siliguri, West Bengal, India</span></div></div>
+      <div class="info-row"><svg class="ico"><use href="#i-mail"/></svg><div><b>Email</b><span>hello@nuka.com</span></div></div>
+      <div class="info-row"><svg class="ico"><use href="#i-phone"/></svg><div><b>Call</b><span>+91 98765 43210</span></div></div>
+      <div class="info-row"><svg class="ico"><use href="#i-clock"/></svg><div><b>Hours</b><span>Mon - Sat, 9:00 AM - 7:00 PM</span></div></div>
+      <div class="hours">Need skin advice instead? <a href="Default.aspx#consult" style="color:var(--gold-l);text-decoration:underline">Book a free doctor consultation</a>.</div>
     </div>
     <div class="form-card">
       <h3>Send a message</h3>
@@ -23,9 +28,8 @@
       <div class="field"><label>Subject</label><asp:TextBox ID="txtSubject" runat="server" MaxLength="150" /></div>
       <div class="field"><label>Message</label><asp:TextBox ID="txtMessage" runat="server" TextMode="MultiLine" Rows="5" MaxLength="1000" />
         <asp:RequiredFieldValidator runat="server" ControlToValidate="txtMessage" ErrorMessage="Message is required" Display="None" ValidationGroup="c" /></div>
-      <asp:Button ID="btnSend" runat="server" Text="Send Message" CssClass="btn btn-pink" ValidationGroup="c" OnClick="btnSend_Click" />
+      <asp:Button ID="btnSend" runat="server" Text="Send message" CssClass="btn btn-pink" ValidationGroup="c" OnClick="btnSend_Click" />
     </div>
   </div>
 </section>
 </asp:Content>
-

@@ -16,8 +16,18 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
             if (dt.Rows.Count == 1)
             {
                 var r = dt.Rows[0];
-                if (Db.Hash(txtPass.Text, r["Salt"].ToString()) == r["PasswordHash"].ToString())
+                string storedHash = r["PasswordHash"].ToString();
+                bool passwordMatches = storedHash.StartsWith("v2$", StringComparison.Ordinal)
+                    ? Security.VerifyPassword(txtPass.Text, storedHash)
+                    : storedHash.IndexOf(':') >= 0
+                        ? Security.VerifyPassword(txtPass.Text, storedHash)
+                        : Db.Hash(txtPass.Text, r["Salt"].ToString()) == storedHash;
+                if (passwordMatches)
                 {
+                    if (Security.NeedsRehash(storedHash))
+                        Db.Exec("UPDATE Users SET PasswordHash=@h WHERE UserId=@id",
+                            new SqlParameter("@h", Security.HashPassword(txtPass.Text)),
+                            new SqlParameter("@id", r["UserId"]));
                     Session["UserId"] = r["UserId"];
                     Session["UserName"] = r["FullName"].ToString();
                     Response.Redirect("Default.aspx");

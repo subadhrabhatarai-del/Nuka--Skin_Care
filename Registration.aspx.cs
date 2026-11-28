@@ -22,9 +22,9 @@ namespace Nuka__Skincare { public partial class Registration : System.Web.UI.Pag
                 new SqlParameter("@e", txtEmail.Text.Trim()),
                 new SqlParameter("@p", txtPhone.Text.Trim()),
                 new SqlParameter("@s", ddlSkin.SelectedValue),
-                new SqlParameter("@h", Db.Hash(txtPass.Text, salt)),
+                new SqlParameter("@h", Security.HashPassword(txtPass.Text)),
                 new SqlParameter("@salt", salt));
-            lblMsg.CssClass = "msg-ok"; lblMsg.Text = "Registration successful! You can login now. ðŸ’—";
+            lblMsg.CssClass = "msg-ok"; lblMsg.Text = "Registration successful! You can login now.";
         }
         catch (Exception)
         {

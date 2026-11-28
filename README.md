@@ -1,4 +1,4 @@
-﻿# Nuka Skincare
+# Nuka Skincare
 
 A premium, feminine skincare brand concept built in ASP.NET Web Forms on .NET Framework 4.8. The visual direction pairs cranberry red, warm ivory, and rose with a custom Nuka flower mark and original vector product artwork. It runs in Visual Studio 2022 and IIS Express.
 
@@ -14,7 +14,7 @@ A premium, feminine skincare brand concept built in ASP.NET Web Forms on .NET Fr
 1. Open `Nuka--Skincare.slnx` or `Nuka--Skincare.csproj` from this existing project directory.
 2. Confirm the target is .NET Framework 4.8 and restore the existing NuGet packages if Visual Studio prompts.
 3. Set `Default.aspx` as the start page and press **Ctrl+F5** or run with IIS Express.
-4. Browse Home, About, Gallery, Contact, Login, and Registration from the shared header and footer.
+4. Browse Home, About, Gallery, Contact, Login, Registration, and Bag from the shared header and footer.
 
 ## Database setup
 
@@ -22,7 +22,9 @@ A premium, feminine skincare brand concept built in ASP.NET Web Forms on .NET Fr
 2. Execute `Database/NukaDB.sql` to create the database, users, contact messages, consultations, and sample product rows.
 3. `Web.config` is configured for this LocalDB instance. For SQL Express, change `Data Source` to `.\SQLEXPRESS`.
 
-Database setup is required for registration, login, and saving contact notes. The application shows an error if the database is unavailable rather than claiming a write succeeded.
+Use `NukaDB.sql` for this project. `NukaSkincareDB.sql` is a legacy schema from an earlier version and does not match the current application tables.
+
+Database setup is required for registration, login, and saving contact and consultation requests. The product list has sample fallback data if the database is unavailable.
 
 ## Motion and artwork
 
@@ -33,12 +35,13 @@ Database setup is required for registration, login, and saving contact notes. Th
 ## Features
 
 - Responsive shared Master Page, accessible mobile navigation, and reading progress indicator
-- Home, About, Gallery, Contact, Login, and Registration pages
+- Home, About, Gallery, Contact, Login, Registration, and Bag pages
+- Session-based demo cart with quantity updates and an estimated total; no orders or payments
 - Animated product category filters in the Gallery
 - Browser and server-side form validation
 - Parameterized SQL commands in `Helpers/Db.cs`
 - Salted PBKDF2 password hashing for account passwords
 - Session-based login and logout
 
-Product names, descriptions, and prices are illustrative brand-concept content. This site does not process orders or payments and does not make medical claims.
+Product names, descriptions, prices, brand statements, reviews, and practitioner profiles are illustrative brand-concept content. Newsletter submission is a visual demo and does not store email addresses. Consultation requests are saved for demonstration, but the site provides no medical advice or real consultations. The cart does not process orders or payments.
 

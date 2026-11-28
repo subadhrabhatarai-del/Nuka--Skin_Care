@@ -32,9 +32,18 @@ namespace Nuka__Skincare { public partial class _Default : System.Web.UI.Page
     {
         if (!string.IsNullOrWhiteSpace(txtNews.Text))
         {
-            lblNews.Text = "Thank you for subscribing, glow girl! ðŸ’—";
+            lblNews.Text = "Thanks! This subscription demo does not save email addresses.";
             txtNews.Text = "";
         }
+    }
+
+    protected void rptProducts_ItemCommand(object source, System.Web.UI.WebControls.RepeaterCommandEventArgs e)
+    {
+        if (e.CommandName != "AddToCart") return;
+        int productId;
+        if (!Int32.TryParse(Convert.ToString(e.CommandArgument), out productId)) return;
+        Cart.AddProduct(Session, productId);
+        Response.Redirect("Cart.aspx");
     }
 
     protected void btnConsult_Click(object sender, EventArgs e)
@@ -49,7 +58,7 @@ namespace Nuka__Skincare { public partial class _Default : System.Web.UI.Page
                 new SqlParameter("@k", ddlConcern.SelectedValue),
                 new SqlParameter("@m", txtCMsg.Text.Trim()));
             lblConsult.CssClass = "msg-ok";
-            lblConsult.Text = "Thank you! " + ddlDoctor.SelectedValue + " will reply within 24 hours. ðŸ’—";
+            lblConsult.Text = "Demo request saved. No real consultation or medical advice is provided by this student project.";
             txtCName.Text = txtCContact.Text = txtCMsg.Text = "";
         }
         catch (Exception)
