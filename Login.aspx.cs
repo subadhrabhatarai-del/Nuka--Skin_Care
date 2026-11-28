@@ -8,6 +8,11 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
 
     protected void btnLogin_Click(object sender, EventArgs e)
     {
+        // A submitted login attempt must not keep displaying an earlier identity if
+        // validation or credential verification fails. The cart is stored separately.
+        Session.Remove("UserId");
+        Session.Remove("UserName");
+
         if (!Page.IsValid) return;
         try
         {

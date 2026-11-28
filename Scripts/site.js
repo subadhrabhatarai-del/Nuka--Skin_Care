@@ -118,9 +118,15 @@
 
   // gallery filter + lightbox
   var chips = $$('.chip'), items = $$('.g-item'), lb = $('#lightbox');
+  var lbClose = $('#lbClose'), galleryReturnFocus = null;
   function applyFilter(f) {
     items.forEach(function (g) {
       g.classList.toggle('hide', f !== 'all' && g.getAttribute('data-c').indexOf(f) < 0);
+    });
+    chips.forEach(function (chip) {
+      var selected = chip.getAttribute('data-f') === f;
+      chip.classList.toggle('active', selected);
+      chip.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
     if (window.gsap && !noMotion) {
       var vis = items.filter(function (g) { return !g.classList.contains('hide'); });
@@ -130,9 +136,16 @@
   }
   function openLb(g) {
     var img = $('img', g), lbImg = $('#lbImg'); if (!lb || !img || !lbImg) return;
+    galleryReturnFocus = g;
     lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
+    if (lbClose) lbClose.focus(); else lb.focus();
   }
-  function closeLb() { if (lb) lb.classList.remove('open'); }
+  function closeLb() {
+    if (!lb || !lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    if (galleryReturnFocus && document.documentElement.contains(galleryReturnFocus)) galleryReturnFocus.focus();
+    galleryReturnFocus = null;
+  }
 
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
@@ -145,8 +158,16 @@
       g.addEventListener('click', function () { openLb(g); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(g); } });
     });
-    lb.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLb(); return; }
+      if (e.key === 'Tab' && lbClose) {
+        e.preventDefault();
+        lbClose.focus();
+      }
+    });
   }
 
   /* ---------- motion ---------- */
@@ -319,7 +340,7 @@
       var timeline = $('#timeline');
       if (timeline) {
         var line = $('.t-line', timeline);
-        if (line) gsap.to(line, { scaleY: 1, ease: 'none', scrollTrigger: {
+        if (line) gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: {
           trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: true
         } });
         $$('#timeline > div').forEach(function (entry) {
