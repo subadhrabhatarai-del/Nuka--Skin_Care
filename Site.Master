@@ -4,13 +4,12 @@
 <head runat="server">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Nuka - clean, dermatologist-tested skincare and beauty for glowing skin every day." />
-  <meta name="theme-color" content="#34453a" />
-  <title>Nuka | Radiant Skincare</title>
+  <meta name="description" content="NUKA Botanical Skincare — thoughtful formulas for simple, considered daily rituals." />
+  <meta name="theme-color" content="#F6F4EC" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="<%= ResolveUrl("~/Content/style.css") %>?v=botanical-1" rel="stylesheet" />
+  <link href="<%= ResolveUrl("~/Content/style.css") %>?v=sage-ivory-2a" rel="stylesheet" />
   <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
@@ -45,37 +44,35 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <form id="form1" runat="server">
 
-  <div class="topbar">Nuka skincare concept store &nbsp;|&nbsp; Sample products and prices for evaluation</div>
+  <div class="topbar">NUKA &nbsp;·&nbsp; Botanical Skincare</div>
 
   <header class="nav" id="nav">
     <div class="container nav-in">
-      <a href="Default.aspx" class="logo" aria-label="Nuka home"><img src="Images/logo.png" alt="Nuka" /></a>
-      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <a href="Default.aspx" class="logo" aria-label="NUKA Botanical Skincare home"><img src="Images/logo.png" alt="" /><span class="logo-wordmark"><strong>NUKA</strong><small>BOTANICAL SKINCARE</small></span></a>
+      <button type="button" class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg><span>Menu</span></button>
       <nav id="menu" class="menu" aria-label="Main">
         <a href="Default.aspx">Home</a>
+        <a href="Default.aspx#products">Shop</a>
         <a href="About.aspx">About</a>
         <a href="Gallery.aspx">Gallery</a>
         <a href="Contact.aspx">Contact</a>
-        <a href="Cart.aspx" class="cart-nav">Bag (<asp:Label ID="lblCartCount" runat="server" />)</a>
+        <label for="q" class="sr-only">Search products</label>
+        <div class="nav-search search" role="search">
+          <svg class="ico s-ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search products" aria-controls="sug" />
+          <button type="button" id="qBtn" class="search-submit" aria-label="Submit product search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <div class="sug" id="sug"></div>
+        </div>
+        <a href="Cart.aspx" class="cart-nav">Bag <span class="cart-count" aria-hidden="true"><asp:Label ID="lblCartCount" runat="server" /></span><span class="sr-only"> items</span></a>
         <asp:PlaceHolder ID="phGuest" runat="server">
-          <a href="Login.aspx" class="btn btn-outline sm">Login</a>
-          <a href="Registration.aspx" class="btn btn-pink sm">Register</a>
+          <a href="Login.aspx" class="account-link"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Account</span></a>
         </asp:PlaceHolder>
         <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
-          <span class="hello"><svg class="ico"><use href="#i-heart"/></svg>Hi, <asp:Label ID="lblUser" runat="server" /></span>
-          <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-outline sm" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
+          <span class="hello"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Hi, <asp:Label ID="lblUser" runat="server" /></span></span>
+          <asp:LinkButton ID="btnLogout" runat="server" CssClass="account-link" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
         </asp:PlaceHolder>
       </nav>
     </div>
-    <div class="searchrow"><div class="container sr-in">
-      <div class="search" role="search">
-        <span class="s-ic"><svg class="ico"><use href="#i-search"/></svg></span>
-        <label for="q" class="sr-only">Search products</label>
-        <input id="q" type="search" placeholder="Search serums, perfumes, lipstick, gifts..." autocomplete="off" />
-        <button type="button" id="qBtn" class="btn btn-pink sm">Search</button>
-        <div class="sug" id="sug"></div>
-      </div>
-    </div></div>
   </header>
 
   <main id="main">
@@ -84,18 +81,16 @@
 
   <footer class="footer">
     <div class="container foot-grid">
-      <div>
-        <a href="Default.aspx" class="logo light" aria-label="Nuka home"><img src="Images/logo.png" alt="Nuka" /></a>
-        <p>Skincare and beauty brand concept created as an ASP.NET Web Forms evaluation project.</p>
-        <div class="social">
-          <span class="social-note">Social links coming soon</span>
-        </div>
+      <div class="foot-brand">
+        <a href="Default.aspx" class="logo light" aria-label="NUKA Botanical Skincare home"><img src="Images/logo.png" alt="" /><span class="logo-wordmark"><strong>NUKA</strong><small>BOTANICAL SKINCARE</small></span></a>
+        <p>Thoughtful skincare for simple, considered daily rituals.</p>
+        <a class="newsletter-link" href="Default.aspx#newsletter">Join our skincare notes <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div><h4>Explore</h4><a href="Default.aspx">Home</a><a href="About.aspx">About</a><a href="Gallery.aspx">Gallery</a><a href="Contact.aspx">Contact</a></div>
-      <div><h4>Account</h4><a href="Login.aspx">Login</a><a href="Registration.aspx">Register</a><a href="Default.aspx#consult">Free skin consultation</a></div>
-      <div><h4>Visit us</h4><p class="info">Siliguri, West Bengal, India<br />hello@nuka.com<br />+91 98765 43210<br />Mon - Sat, 9:00 AM - 7:00 PM</p></div>
+      <div><h4>Explore</h4><a href="Default.aspx">Home</a><a href="Default.aspx#products">Shop all</a><a href="About.aspx">Our story</a><a href="Gallery.aspx">Gallery</a></div>
+      <div><h4>Customer care</h4><a href="Contact.aspx">Contact us</a><a href="Default.aspx#faq">Frequently asked questions</a><a href="Cart.aspx">Shopping bag</a><a href="Default.aspx#consult">Consultation information</a></div>
+      <div><h4>Visit us</h4><p class="info">Siliguri, West Bengal, India<br /><a href="mailto:hello@nuka.com">hello@nuka.com</a><br /><a href="tel:+919876543210">+91 98765 43210</a><br />Mon - Sat, 9:00 AM - 7:00 PM</p></div>
     </div>
-    <div class="copy">&copy; <%= DateTime.Now.Year %> Nuka Skincare. All rights reserved. Concept content: prices and claims are illustrative.</div>
+    <div class="copy"><span>&copy; <%= DateTime.Now.Year %> NUKA Botanical Skincare</span><span>Concept content: prices and claims are illustrative.</span></div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <button type="button" id="toTop" class="to-top" aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></button>

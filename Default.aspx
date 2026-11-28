@@ -166,7 +166,7 @@
 <section class="section alt">
   <div class="container">
     <div class="sec-head"><span class="eyebrow">Good to know</span><h2 data-lines>Questions, answered</h2></div>
-    <div class="faq">
+    <div class="faq" id="faq">
       <details><summary>Are Nuka products suitable for sensitive skin?</summary><p>This project has no verified product safety data. Read the product label, patch-test when appropriate, and seek advice from a qualified professional if you have concerns.</p></details>
       <details><summary>How long until I see a difference?</summary><p>Hydration often feels better right away. Brightness and texture usually need a few weeks of steady use. Everyone's skin is different.</p></details>
       <details><summary>Are your products vegan and cruelty-free?</summary><p>Those statements are placeholders for this concept. Check a real product's packaging and supporting information before relying on such a claim.</p></details>
@@ -176,7 +176,7 @@
 </section>
 
 <!-- NEWSLETTER -->
-<section class="cta">
+<section class="cta" id="newsletter">
   <div class="container">
     <h2 data-lines>Get skincare notes in your inbox</h2>
     <p>Newsletter subscription is a visual demo and does not store email addresses.</p>
