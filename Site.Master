@@ -72,7 +72,8 @@
           <a href="Login.aspx" class="icon-btn account-link" aria-label="Sign in"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></a>
         </asp:PlaceHolder>
         <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
-          <span class="hello"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Hi, <asp:Label ID="lblUser" runat="server" /></span></span>
+          <a href="Profile.aspx" class="hello"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Hi, <asp:Label ID="lblUser" runat="server" /></span></a>
+          <a href="MyOrders.aspx" class="account-orders">Orders</a>
           <asp:LinkButton ID="btnLogout" runat="server" CssClass="logout" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
         </asp:PlaceHolder>
         <button type="button" class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -91,6 +92,8 @@
           <a href="About.aspx">About</a>
           <a href="Gallery.aspx">Gallery</a>
           <a href="Contact.aspx">Contact</a>
+          <a href="Profile.aspx">Account</a>
+          <a href="MyOrders.aspx">Orders</a>
           <a href="Cart.aspx">Bag</a>
         </nav>
         <div class="overlay-foot">
