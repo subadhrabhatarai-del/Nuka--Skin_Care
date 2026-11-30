@@ -30,6 +30,7 @@ namespace Nuka__Skincare { public partial class SiteMaster :MasterPage
         // Keep NukaCart and other non-authentication session data intact.
         Session.Remove("UserId");
         Session.Remove("UserName");
+        Session.Remove("Role");
         Response.Redirect("Default.aspx");
     }
 }

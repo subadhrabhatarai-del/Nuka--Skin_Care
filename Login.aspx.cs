@@ -12,11 +12,12 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
         // validation or credential verification fails. The cart is stored separately.
         Session.Remove("UserId");
         Session.Remove("UserName");
+        Session.Remove("Role");
 
         if (!Page.IsValid) return;
         try
         {
-            DataTable dt = Db.Query("SELECT UserId,FullName,PasswordHash,Salt FROM Users WHERE Email=@e",
+            DataTable dt = Db.Query("SELECT UserId,FullName,PasswordHash,Salt,Role FROM Users WHERE Email=@e",
                 new SqlParameter("@e", txtEmail.Text.Trim()));
             if (dt.Rows.Count == 1)
             {
@@ -35,7 +36,9 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
                             new SqlParameter("@id", r["UserId"]));
                     Session["UserId"] = r["UserId"];
                     Session["UserName"] = r["FullName"].ToString();
-                    Response.Redirect("Default.aspx");
+                    Session["Role"] = r["Role"].ToString();
+                    string returnUrl = Request.QueryString["returnUrl"];
+                    Response.Redirect(IsLocalRelativeUrl(returnUrl) ? returnUrl : "Default.aspx");
                     return;
                 }
             }
@@ -46,6 +49,28 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
         {
             lblMsg.CssClass = "msg-err"; lblMsg.Text = "Could not connect to the database.";
         }
+    }
+
+    private static bool IsLocalRelativeUrl(string url)
+    {
+        if (String.IsNullOrWhiteSpace(url) || url != url.Trim() ||
+            url.IndexOf("://", StringComparison.Ordinal) >= 0 ||
+            url.IndexOf('\\') >= 0)
+            return false;
+
+        foreach (char character in url)
+            if (Char.IsControl(character)) return false;
+
+        if (url.StartsWith("/", StringComparison.Ordinal))
+            return !url.StartsWith("//", StringComparison.Ordinal);
+
+        int queryIndex = url.IndexOf('?');
+        string pageName = queryIndex >= 0 ? url.Substring(0, queryIndex) : url;
+        if (pageName.Length == 0) return false;
+        foreach (char character in pageName)
+            if (!(Char.IsLetterOrDigit(character) || character == '.' || character == '_' || character == '-'))
+                return false;
+        return true;
     }
 }
 }
