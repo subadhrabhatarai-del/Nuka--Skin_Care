@@ -36,6 +36,7 @@ namespace Nuka__Skincare
             else if (e.CommandName == "Decrease") line.Quantity--;
             else if (e.CommandName == "Remove") line.Quantity = 0;
             Lines.RemoveAll(x => x.Quantity < 1);
+            SaveForCurrentUser();
             BindCart();
         }
 
@@ -46,6 +47,9 @@ namespace Nuka__Skincare
             CartLine line = lines.FirstOrDefault(x => x.ProductId == productId);
             if (line == null) lines.Add(new CartLine { ProductId = productId, Quantity = 1 });
             else line.Quantity++;
+
+            int? userId = Auth.CurrentUserId;
+            if (Auth.IsLoggedIn && userId.HasValue) CartStore.Save(session, userId.Value);
         }
 
         private void BindCart()
@@ -64,7 +68,8 @@ namespace Nuka__Skincare
                                    Price = product.Field<decimal>("Price")
                                };
             var items = cartProducts.ToList();
-            Lines.RemoveAll(line => !products.AsEnumerable().Any(product => product.Field<int>("ProductId") == line.ProductId));
+            int removed = Lines.RemoveAll(line => !products.AsEnumerable().Any(product => product.Field<int>("ProductId") == line.ProductId));
+            if (removed > 0) SaveForCurrentUser();
             pnlEmpty.Visible = items.Count == 0;
             pnlCart.Visible = items.Count > 0;
             rptCart.DataSource = items;
@@ -72,6 +77,12 @@ namespace Nuka__Skincare
             string cartTotal = items.Sum(item => item.Price * item.Quantity).ToString("0.00");
             lblSubtotal.Text = cartTotal;
             lblTotal.Text = cartTotal;
+        }
+
+        private void SaveForCurrentUser()
+        {
+            int? userId = Auth.CurrentUserId;
+            if (Auth.IsLoggedIn && userId.HasValue) CartStore.Save(Session, userId.Value);
         }
     }
 }

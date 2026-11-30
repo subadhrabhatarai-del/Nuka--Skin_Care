@@ -19,6 +19,13 @@ namespace Nuka__Skincare
             }
         }
 
+        internal static SqlConnection OpenConnection()
+        {
+            var connection = new SqlConnection(ConnectionString);
+            connection.Open();
+            return connection;
+        }
+
         public static DataTable Query(string sql, params SqlParameter[] parameters)
         {
             using (var connection = new SqlConnection(ConnectionString))
@@ -69,7 +76,7 @@ namespace Nuka__Skincare
 
         public static DataTable GetProducts()
         {
-            try { return Query("SELECT ProductId, Name, Category, Description, Price, Image FROM Products ORDER BY ProductId"); }
+            try { return Query("SELECT ProductId, Name, Category, Description, Price, Image FROM Products WHERE IsActive=1 ORDER BY ProductId"); }
             catch (SqlException)
             {
                 var products = new DataTable();
