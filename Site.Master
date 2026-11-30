@@ -74,6 +74,7 @@
         <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
           <a href="Profile.aspx" class="hello"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Hi, <asp:Label ID="lblUser" runat="server" /></span></a>
           <a href="MyOrders.aspx" class="account-orders">Orders</a>
+          <% if (Session["Role"] as string == "Admin") { %><a href="AdminDashboard.aspx" class="account-orders">Admin</a><% } %>
           <asp:LinkButton ID="btnLogout" runat="server" CssClass="logout" OnClick="btnLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
         </asp:PlaceHolder>
         <button type="button" class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -94,6 +95,7 @@
           <a href="Contact.aspx">Contact</a>
           <a href="Profile.aspx">Account</a>
           <a href="MyOrders.aspx">Orders</a>
+          <% if (Session["Role"] as string == "Admin") { %><a href="AdminDashboard.aspx">Admin</a><% } %>
           <a href="Cart.aspx">Bag</a>
         </nav>
         <div class="overlay-foot">
