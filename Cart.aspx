@@ -53,6 +53,7 @@
             <div class="sum-row"><span>Subtotal</span><b>&#8377;<asp:Label ID="lblSubtotal" runat="server" /></b></div>
             <div class="sum-row sum-total"><span>Estimated total</span><b>&#8377;<asp:Label ID="lblTotal" runat="server" /></b></div>
             <p class="fine">Demo bag for project evaluation. Orders and payments are not processed.</p>
+            <a href="Checkout.aspx" class="btn btn-solid"><span>Proceed to checkout</span></a>
             <a href="Default.aspx#products" class="btn btn-line-dark"><span>Continue shopping</span></a>
           </aside>
         </div>

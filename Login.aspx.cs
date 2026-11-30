@@ -34,6 +34,7 @@ namespace Nuka__Skincare { public partial class Login : System.Web.UI.Page
                         Db.Exec("UPDATE Users SET PasswordHash=@h WHERE UserId=@id",
                             new SqlParameter("@h", Security.HashPassword(txtPass.Text)),
                             new SqlParameter("@id", r["UserId"]));
+                    CartStore.MergeOnLogin(Session, Convert.ToInt32(r["UserId"]));
                     Session["UserId"] = r["UserId"];
                     Session["UserName"] = r["FullName"].ToString();
                     Session["Role"] = r["Role"].ToString();

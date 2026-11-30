@@ -27,10 +27,11 @@ namespace Nuka__Skincare { public partial class SiteMaster :MasterPage
 
     protected void btnLogout_Click(object sender, EventArgs e)
     {
-        // Keep NukaCart and other non-authentication session data intact.
+        // The signed-in cart is persisted by CartStore before logout.
         Session.Remove("UserId");
         Session.Remove("UserName");
         Session.Remove("Role");
+        Session.Remove("NukaCart");
         Response.Redirect("Default.aspx");
     }
 }
