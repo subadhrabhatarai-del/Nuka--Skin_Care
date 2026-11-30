@@ -349,6 +349,17 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <Content Include="Content\fonts\hanken-grotesk-latin-ext-wght-normal.woff2" />
+    <Content Include="Content\fonts\hanken-grotesk-latin-wght-normal.woff2" />
+    <Content Include="Content\fonts\young-serif-latin-400-normal.woff2" />
+    <Content Include="Content\fonts\young-serif-latin-ext-400-normal.woff2" />
+    <Content Include="Scripts\vendor\Flip.min.js" />
+    <Content Include="Scripts\vendor\gsap.min.js" />
+    <Content Include="Scripts\vendor\lenis.min.js" />
+    <Content Include="Scripts\vendor\ScrollTrigger.min.js" />
+    <Content Include="Scripts\vendor\SplitText.min.js" />
+  </ItemGroup>
   <ProjectExtensions>
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
