@@ -290,6 +290,7 @@
     <Compile Include="Helpers\Db.cs" />
     <Compile Include="Helpers\CartLine.cs" />
     <Compile Include="Helpers\Security.cs" />
+    <Compile Include="Helpers\Auth.cs" />
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
