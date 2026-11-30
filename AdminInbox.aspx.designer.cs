@@ -1,0 +1,1 @@
+namespace Nuka__Skincare { public partial class AdminInbox { protected global::System.Web.UI.WebControls.Repeater rptContacts; protected global::System.Web.UI.WebControls.Repeater rptConsults; protected global::System.Web.UI.WebControls.Repeater rptNewsletter; } }

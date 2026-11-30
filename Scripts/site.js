@@ -27,11 +27,19 @@
   var toTop = $('#toTop');
   var menuLinkSpans = [];
 
-  function toast(msg) {
+  function toast(msg, type) {
     var t = $('#toast'); if (!t) return;
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2800);
+    t.textContent = msg;
+    t.classList.remove('is-ok', 'is-error');
+    t.classList.add(type === 'error' ? 'is-error' : 'is-ok', 'show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, type === 'error' ? 4500 : 3000);
   }
+  window.nukaToast = toast;
+  window.nukaScrollTo = function (el) {
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: -90 });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   /* --- active nav link --- */
   (function () {
